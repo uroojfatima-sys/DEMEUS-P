@@ -77,4 +77,3 @@ class ArtifactFactoryTest {
         assertInstanceOf(BasicArtifact.class, artifact);
     }
 }
-Get-Content .\src\test\java\com\demeus\ui\ArtifactFactoryTest.java
