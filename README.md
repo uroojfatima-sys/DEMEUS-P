@@ -85,7 +85,7 @@ flowchart TD
 ```mermaid
 flowchart TD
     APP["Application"]
-    SETTINGS["AppSettings<br/>Singleton"]
+    SETTINGS["AppSettings - Singleton"]
     SERVICE["ArtifactService"]
     FACTORY["ArtifactFactory"]
     STRATEGY["PreservationStrategy"]
@@ -143,7 +143,8 @@ flowchart TD
 ```mermaid
 flowchart TD
     START(["Artifact Selected"])
-    CHECK["Evaluate Artifact Condition"]
+    CHECK{"Evaluate Artifact Condition"}
+
     GOOD["Good / Stable"]
     MINOR["Minor Damage"]
     DAMAGED["Damaged"]
@@ -262,7 +263,7 @@ flowchart TD
     CHECKOUT["Checkout Repository"]
     JAVA["Configure Java 17"]
     BUILD["Maven Clean Verify"]
-    TEST["JUnit + Checkstyle + PMD + JaCoCo"]
+    TEST["JUnit, Checkstyle, PMD, JaCoCo"]
     REPORT["Upload Quality Reports"]
     DOCKER["Build Docker Image"]
     SONAR["Optional SonarCloud Analysis"]
