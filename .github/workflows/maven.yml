@@ -1,0 +1,46 @@
+name: DEMEUS Build and Quality Gates
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+      - name: Run tests, Checkstyle, PMD, JaCoCo and package
+        run: mvn --batch-mode clean verify
+      - name: Upload quality reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: demeus-quality-reports
+          path: |
+            target/site/jacoco/
+            target/site/pmd.html
+            target/site/pmd.xml
+            target/site/cpd.html
+            target/site/cpd.xml
+            target/checkstyle-result.xml
+            target/*.jar
+          if-no-files-found: warn
+      - name: Build Docker image
+        run: docker build -t demeus:museum-${{ github.sha }} .
+      - name: SonarCloud analysis (when configured)
+        if: ${{ vars.SONAR_ORGANIZATION != '' }}
+        uses: SonarSource/sonarcloud-github-action@v3
+        with:
+          args: >-
+            -Dsonar.organization=${{ vars.SONAR_ORGANIZATION }}
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          SONAR_ORGANIZATION: ${{ vars.SONAR_ORGANIZATION }}

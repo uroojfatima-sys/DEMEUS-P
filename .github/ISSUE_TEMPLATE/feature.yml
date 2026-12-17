@@ -1,0 +1,16 @@
+name: Feature / requirement
+description: Track a project requirement or improvement.
+title: "[Feature] "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: requirement
+    attributes:
+      label: Requirement / user story
+      description: Link to FR/UC in the proposal.
+    validations: { required: true }
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+    validations: { required: true }

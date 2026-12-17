@@ -1,0 +1,76 @@
+@startuml
+skinparam backgroundColor #F7F1E7
+skinparam classBackgroundColor #FFFDF8
+skinparam classBorderColor #A47B45
+skinparam classFontColor #3C2E24
+package model {
+ abstract class Artifact
+ class Painting
+ class Sculpture
+ class Coin
+ class BasicArtifact
+ class Exhibition
+ enum ArtifactCategory
+ enum Condition
+ Artifact <|-- Painting
+ Artifact <|-- Sculpture
+ Artifact <|-- Coin
+ Artifact <|-- BasicArtifact
+}
+package repository {
+ interface ArtifactRepository
+ interface ExhibitionRepository
+ class JsonArtifactRepository
+ class JsonExhibitionRepository
+ class JsonFileAdapter
+ ArtifactRepository <|.. JsonArtifactRepository
+ ExhibitionRepository <|.. JsonExhibitionRepository
+ JsonArtifactRepository --> JsonFileAdapter
+ JsonExhibitionRepository --> JsonFileAdapter
+JsonFileAdapter ..> DataStorageException
+ArtifactService ..> ArtifactValidationException
+}
+package service {
+ class ArtifactService
+ class ExhibitionService
+ class SearchService
+ class ReportService
+ class PreservationService
+}
+package strategy {
+ interface PreservationStrategy
+ class LowPriorityStrategy
+ class MediumPriorityStrategy
+ class HighPriorityStrategy
+ class UrgentPriorityStrategy
+ PreservationStrategy <|.. LowPriorityStrategy
+ PreservationStrategy <|.. MediumPriorityStrategy
+ PreservationStrategy <|.. HighPriorityStrategy
+ PreservationStrategy <|.. UrgentPriorityStrategy
+}
+class ArtifactFactory
+class AppSettings <<Singleton>>
+class DemeusApp
+class MainView
+class UiUtil
+class ArtifactValidationException
+class DataStorageException
+interface CollectionObserver
+class CollectionEvent
+DemeusApp --> MainView
+DemeusApp --> AppSettings
+MainView --> ArtifactService
+MainView --> ExhibitionService
+MainView --> SearchService
+MainView --> ReportService
+ArtifactService --> ArtifactRepository
+ArtifactService --> ArtifactFactory
+ArtifactService --> PreservationService
+ArtifactService --> CollectionObserver
+ExhibitionService --> ExhibitionRepository
+ExhibitionService --> ArtifactRepository
+SearchService --> ArtifactRepository
+ReportService --> ArtifactRepository
+ReportService --> ExhibitionRepository
+PreservationService --> PreservationStrategy
+@enduml

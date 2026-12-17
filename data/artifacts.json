@@ -1,0 +1,6 @@
+[
+ {"id":"DM-001","title":"The Golden Age","category":"PAINTING","origin":"Florence, Italy","era":"Renaissance","year":1485,"description":"A study of light, balance and the human form.","condition":"GOOD_STABLE"},
+ {"id":"DM-002","title":"Guardian of the Gate","category":"SCULPTURE","origin":"Gandhara","era":"Ancient","year":250,"description":"Stone figure reflecting the region’s rich artistic heritage.","condition":"MINOR_DAMAGE"},
+ {"id":"DM-003","title":"Trade Route Dinar","category":"COIN","origin":"Abbasid Caliphate","era":"Medieval","year":820,"description":"A historic coin associated with early trade networks.","condition":"DAMAGED"},
+ {"id":"DM-004","title":"The Scribe’s Manuscript","category":"MANUSCRIPT","origin":"South Asia","era":"Medieval","year":1320,"description":"An illuminated manuscript preserved as a cultural record.","condition":"CRITICAL"}
+]
